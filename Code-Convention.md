@@ -24,9 +24,26 @@
 * styled-component
 * export
 
+### 컴포넌트 폴더 구조
+```
+├── components
+│   ├── common # 2개 이상의 페이지에서 사용되는 공공재 컴포넌트
+│       ├── modal # 필요 시 중첩 폴더 구조도 괜찮다.
+│       ├── layout # 공통 레이아웃 컴포넌트
+│   ├── user # 사용자 관련 컴포넌트
+│   ├── goal # 목표 관련 컴포넌트
+```
+
+### 컴포넌트 분리 기준
+* atomic design에 따라서 페이지 내 구성 요소가 단일한 관심사를 가질 때까지 나눈다.
+* 공통된 UI 컴포넌트는 `src/components/common/` 폴더 내에서 관리한다.
+* 같은 API로 데이터를 처리하는 컴포넌트들은 상위 컴포넌트로 묶여서 관련된 목적 컴포넌트 폴더 내에서 관리한다.
+* 같은 페이지에 속하는 컴포넌트들은 상위 페이지 컴포넌트로 묶여서 `src/pages/` 폴더 내에서 관리한다.
+
 ### 데이터 로딩 시 처리 방법
-* 각 slice에 `isLoading` 값을 저장.
+* slice마다 `isLoading` 값을 저장.
 * 해당 slice의 값을 호출하고 사용하는 부분에서 `isLoading` 값을 사용해 조건부 랜더링을 한다.
+* 한 페이지 내에서 같은 slice의 thunk API를 여러 컴포넌트에서 사용하지 않도록 주의한다.
 
 ### test 방법
 * 분업한 작업 단위로 test 시 필요한 데이터는 `initialState`에 dummy data를 사용한다.
@@ -64,16 +81,6 @@ tranform, transition, animation
 │       ├── styles # 공통 스타일
 │       ├── shared # 공통 컴포넌트 (ex. Router)
 │       └── utils # 두루 사용될 공공재 함수
-```
-
-## 컴포넌트 폴더 구조
-```
-├── components
-│   ├── common # 2개 이상의 페이지에서 사용되는 공공재 컴포넌트
-│       ├── modal # 필요 시 중첩 폴더 구조도 괜찮다.
-│       ├── layout # 공통 레이아웃 컴포넌트
-│   ├── user # 사용자 전용 컴포넌트
-│   ├── goal # 목표 전용 컴포넌트
 ```
 
 ## ESLint & prettier
