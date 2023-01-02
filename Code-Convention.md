@@ -1,0 +1,111 @@
+## 변수명
+* camelCase
+* 상수: SNAKE_CASE
+* Boolean: `is[대상][상태]` (ex. `isUserAdded`)
+* 의도가 드러나는 변수명으로 작성하기!
+
+## 함수명
+* camelCase
+* 동사로 시작 (ex. `addCount`)
+* 이벤트 핸들러는 `handle`을 prefix로 가진다.
+* 하나의 함수가 하나의 책임을 지도록 한다.
+
+## 컴포넌트
+* 컴포넌트 명은 컴포넌트가 담는 정보를 대표한다. (ex. 댓글 컴포넌트 -> `Comment.jsx`)
+* import 순서 (순서 구분 사이에는 한 줄 공백을 포함한다)
+  * 외부 라이브러리 
+    * 프로젝트 기본 구성 관련 (ex. `react`, `react-route-dom`, `styled-components`)
+    * 그 외 (ex. `bootstrap`, `react-player`...)
+  * 프로젝트 내 컴포넌트 (ex. `src/components/` 폴더 내의 파일들)
+  * 프로젝트 내 thunk 
+  * 프로젝트 내 utils
+  * 프로젝트 내 assets
+* 컴포넌트
+* styled-component
+* export
+
+### 데이터 로딩 시 처리 방법
+* 각 slice에 `isLoading` 값을 저장.
+* 해당 slice의 값을 호출하고 사용하는 부분에서 `isLoading` 값을 사용해 조건부 랜더링을 한다.
+
+### test 방법
+* 분업한 작업 단위로 test 시 필요한 데이터는 `initialState`에 dummy data를 사용한다.
+* 그 외 필요한 test code는 반드시 주석 처리를 통해 test code인 것을 기억해두고, commit에는 미포함한다.
+
+## 파일이름
+* 폴더 이름은 소문자
+* 파일 확장자
+  * 컴포넌트를 구성하는 파일은 `.tsx` 사용
+  * 컴포넌트 외의 파일은 `.ts` 사용
+
+## 폴더구조
+```
+├── root
+│   ├── public # public
+│   ├── server # json-server
+│   └── src
+│       ├── apis # axios apis, axios instance
+│       ├── components # components
+│       ├── constants # 두루 사용될 공공재 상수
+│       ├── hooks # custom hooks
+│       ├── pages # page
+│       ├── redux
+│       ├── styles # 공통 스타일
+│       ├── shared # 공통 컴포넌트 (ex. Router)
+│       └── utils # 두루 사용될 공공재 함수
+```
+
+## 컴포넌트 구조
+```
+├── components
+│   ├── common # 2개 이상의 페이지에서 사용되는 공공재 컴포넌트
+│       ├── modal # 필요 시 중첩 폴더 구조도 괜찮다.
+│       ├── layout # 공통 레이아웃 컴포넌트
+│   ├── user # 사용자 전용 컴포넌트
+│   ├── goal # 목표 전용 컴포넌트
+```
+
+## ESLint & prettier
+### eslint
+```
+module.exports = {
+  env: {
+    browser: true,
+    es2021: true,
+  },
+  extends: [
+    “eslint:recommended”,
+    “plugin:react/recommended”,
+    “plugin:@typescript-eslint/recommended”,
+  ],
+  overrides: [],
+  parser: “@typescript-eslint/parser”,
+  parserOptions: {
+    ecmaVersion: “latest”,
+    sourceType: “module”,
+  },
+  plugins: [“react”, “@typescript-eslint”],
+  rules: {},
+};
+}
+```
+
+### prettier
+```
+module.exports = {
+    arrowParens: 'always',
+    bracketSpacing: true,
+    jsxBracketSameLine: true,
+    jsxSingleQuote: true,
+    printWidth: 80,
+    proseWrap: 'always',
+    quoteProps: 'as-needed',
+    semi: true,
+    singleQuote: true,
+    tabWidth: 2,
+    trailingComma: 'es5',
+    useTabs: false,
+}
+```
+
+thanks to 동석, 예나, 제승
