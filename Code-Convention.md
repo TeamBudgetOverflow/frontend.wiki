@@ -9,17 +9,21 @@
 * 동사로 시작 (ex. `addCount`)
 * 이벤트 핸들러는 `handle`을 prefix로 가진다.
 * 하나의 함수가 하나의 책임을 지도록 한다.
+* 화살표 함수를 사용한다.
 
 ## 컴포넌트
+* 컴포넌트는 함수형 컴포넌트를 사용한다.
 * 컴포넌트 명은 컴포넌트가 담는 정보를 대표한다. (ex. 댓글 컴포넌트 -> `Comment.jsx`)
 * import 순서 (순서 구분 사이에는 한 줄 공백을 포함한다)
+```
   * 외부 라이브러리 
-    * 프로젝트 기본 구성 관련 (ex. `react`, `react-route-dom`, `styled-components`)
+    * 프로젝트 기본 구성 라이브러리 (ex. `react`, `react-route-dom`, `styled-components`)
     * 그 외 (ex. `bootstrap`, `react-player`...)
   * 프로젝트 내 컴포넌트 (ex. `src/components/` 폴더 내의 파일들)
   * 프로젝트 내 thunk 
   * 프로젝트 내 utils
   * 프로젝트 내 assets
+```
 * 컴포넌트
 * styled-component
 * export
