@@ -32,6 +32,17 @@
 * 분업한 작업 단위로 test 시 필요한 데이터는 `initialState`에 dummy data를 사용한다.
 * 그 외 필요한 test code는 반드시 주석 처리를 통해 test code인 것을 기억해두고, commit에는 미포함한다.
 
+### 스타일 작성 순서
+```
+position
+display
+width/height
+margin/padding
+color 관련
+text 관련
+tranform, transition, animation
+```
+
 ## 파일이름
 * 폴더 이름은 소문자
 * 파일 확장자
@@ -55,7 +66,7 @@
 │       └── utils # 두루 사용될 공공재 함수
 ```
 
-## 컴포넌트 구조
+## 컴포넌트 폴더 구조
 ```
 ├── components
 │   ├── common # 2개 이상의 페이지에서 사용되는 공공재 컴포넌트
@@ -108,4 +119,4 @@ module.exports = {
 }
 ```
 
-thanks to 동석, 예나, 제승
+thanks to 동석, 예나, 제승, 안지현 기술매니저님
