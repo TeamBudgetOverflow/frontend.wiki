@@ -1,20 +1,48 @@
 ## 변수명
-* camelCase
-* 상수: SNAKE_CASE
+* 일반: `camelCase`
+* 상수: `SNAKE_CASE`
 * Boolean: `is[대상][상태]` (ex. `isUserAdded`)
 * 의도가 드러나는 변수명으로 작성하기!
 
-## 함수명
-* camelCase
-* 동사로 시작 (ex. `addCount`)
-* 이벤트 핸들러는 `handle`을 prefix로 가진다.
-* 하나의 함수가 하나의 책임을 지도록 한다.
-* 화살표 함수를 사용한다.
+## 함수
+* naming
+  * camelCase
+  * 동사로 시작 (ex. `addCount`)
+  * 이벤트 핸들러는 `handle`을 prefix로 가진다.
+* 구현 방식  
+  * 하나의 함수가 하나의 책임을 지도록 한다.
+  * 화살표 함수를 사용한다.
+  * 비동기 처리는 `async`, `await`를 사용한다.
+
+## 폴더구조
+```
+├── root
+│   ├── public # public
+│   ├── server # json-server
+│   └── src
+│       ├── apis # axios apis, axios instance
+│       ├── components # components
+│       ├── constants # 두루 사용될 공공재 상수
+│       ├── hooks # custom hooks
+│       ├── pages # page
+│       ├── redux
+│       ├── styles # 공통 스타일
+│       ├── shared # 공통 컴포넌트 (ex. Router)
+│       └── utils # 두루 사용될 공공재 함수
+```
+
+## 파일이름
+* 폴더 이름은 소문자
+* 파일 확장자
+  * 컴포넌트를 구성하는 파일은 `.tsx` 사용
+  * 컴포넌트 외의 파일은 `.ts` 사용
 
 ## 컴포넌트
 * 컴포넌트는 함수형 컴포넌트를 사용한다.
 * 컴포넌트 명은 컴포넌트가 담는 정보를 대표한다. (ex. 댓글 컴포넌트 -> `Comment.jsx`)
-* import 순서 (순서 구분 사이에는 한 줄 공백을 포함한다)
+* 컴포넌트 파일 내 코드 작성 순서
+1. import 
+* import 순서 (종류 구분 사이에는 한 줄 공백을 포함한다)
 ```
   * 외부 라이브러리 
     * 프로젝트 기본 구성 라이브러리 (ex. `react`, `react-route-dom`, `styled-components`)
@@ -24,24 +52,26 @@
   * 프로젝트 내 utils
   * 프로젝트 내 assets
 ```
-* 컴포넌트
-* styled-component
-* export
+2. 컴포넌트
+3. styled-component
+4. export
 
 ### 컴포넌트 폴더 구조
 ```
 ├── components
 │   ├── common # 2개 이상의 페이지에서 사용되는 공공재 컴포넌트
-│       ├── modal # 필요 시 중첩 폴더 구조도 괜찮다.
+│       ├── elem # atom 단위 컴포넌트
+│       ├── modal # molecule 단위 컴포넌트 (컴포넌트 용도에 맞는 이름으로 폴더 생성)
 │       ├── layout # 공통 레이아웃 컴포넌트
-│   ├── user # 사용자 관련 컴포넌트
-│   ├── goal # 목표 관련 컴포넌트
+│   ├── user # 사용자 전용 컴포넌트
+│   ├── goal # 목표 전용 컴포넌트
 ```
 
 ### 컴포넌트 분리 기준
-* atomic design에 따라서 페이지 내 구성 요소가 단일한 관심사를 가질 때까지 나눈다.
-* 공통된 UI 컴포넌트는 `src/components/common/` 폴더 내에서 관리한다.
-* 같은 API로 데이터를 처리하는 컴포넌트들은 상위 컴포넌트로 묶여서 관련된 목적 컴포넌트 폴더 내에서 관리한다.
+* [atomic design](https://fe-developers.kakaoent.com/2022/220505-how-page-part-use-atomic-design-system/)에 따라서 페이지 내 구성 요소가 하나의 관심사를 가질 때까지 나눈다.
+* **atom** 단위: 최소 단위 UI 컴포넌트는 `src/components/common/elem` 폴더 내에서 관리한다.
+* **molecule** 단위: 하나의 작업을 처리하는데 사용되는 컴포넌트들은 상위 컴포넌트로 묶여서 `src/components/common/[컴포넌트 용도]` 폴더 내에서 관리한다.
+* **organism** 단위: 특정 페이지 내에서 하나의 관심사(ex. 사용자 관련)를 다루는 컴포넌트들은 상위 컴포넌트로 묶여서 `src/components/[관심사]` 폴더 내에서 관리한다.
 * 같은 페이지에 속하는 컴포넌트들은 상위 페이지 컴포넌트로 묶여서 `src/pages/` 폴더 내에서 관리한다.
 
 ### 데이터 로딩 시 처리 방법
@@ -62,29 +92,6 @@ margin/padding
 color 관련
 text 관련
 tranform, transition, animation
-```
-
-## 파일이름
-* 폴더 이름은 소문자
-* 파일 확장자
-  * 컴포넌트를 구성하는 파일은 `.tsx` 사용
-  * 컴포넌트 외의 파일은 `.ts` 사용
-
-## 폴더구조
-```
-├── root
-│   ├── public # public
-│   ├── server # json-server
-│   └── src
-│       ├── apis # axios apis, axios instance
-│       ├── components # components
-│       ├── constants # 두루 사용될 공공재 상수
-│       ├── hooks # custom hooks
-│       ├── pages # page
-│       ├── redux
-│       ├── styles # 공통 스타일
-│       ├── shared # 공통 컴포넌트 (ex. Router)
-│       └── utils # 두루 사용될 공공재 함수
 ```
 
 ## ESLint & prettier
